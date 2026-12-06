@@ -37,6 +37,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <div className="ambient-gradient" aria-hidden="true" />
       <a href="#main" className="skip">
         Skip to content
       </a>

@@ -13,7 +13,7 @@ export const profile = {
   resume:
     "https://drive.google.com/file/d/1AyK18eJLRO40fwnDvxqkALymHXUWY60M/view?usp=sharing",
   summary:
-    "I write Go for backends and the infrastructure around them. I enjoy building APIs, working with distributed systems, and contributing to open source projects.",
+    "I write Go for backends and the infrastructure around them. I enjoy building APIs, working with distributed systems, integrating AI into products, and contributing to open source projects.",
 };
 
 export type Experience = {
@@ -73,6 +73,16 @@ export type OpenSource = {
 
 export const openSource: OpenSource[] = [
   {
+    id: "antrea",
+    name: "Antrea",
+    area: "Kubernetes networking · agent",
+    mark: "A",
+    merged: 4,
+    href: "https://github.com/antrea-io/antrea/pulls?q=is%3Apr+state%3Aclosed+author%3Aayushsarode",
+    summary:
+      "Kubernetes networking for pods. Traffic moves through Open vSwitch, and network policy is enforced on the node.",
+  },
+  {
     id: "temporal",
     name: "Temporal",
     area: "temporal-server · visibility",
@@ -81,16 +91,6 @@ export const openSource: OpenSource[] = [
     href: "https://github.com/temporalio/temporal/pulls?q=is%3Apr+state%3Aclosed+author%3Aayushsarode",
     summary:
       "A workflow engine. Application code runs as durable workflows, and a failed step continues from the last one that finished.",
-  },
-  {
-    id: "antrea",
-    name: "Antrea",
-    area: "Kubernetes networking · agent",
-    mark: "A",
-    merged: 2,
-    href: "https://github.com/antrea-io/antrea/pulls?q=is%3Apr+state%3Aclosed+author%3Aayushsarode",
-    summary:
-      "Kubernetes networking for pods. Traffic moves through Open vSwitch, and network policy is enforced on the node.",
   },
   {
     id: "pipecd",
