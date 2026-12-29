@@ -1,6 +1,6 @@
 export const profile = {
   name: "Ayush Sarodey",
-  role: "Go engineer for infra and distributed system",
+  role: "Go engineer for infra and distributed systems",
   email: "ayushsarode777@gmail.com",
   github: "https://github.com/ayushsarode",
   githubLabel: "github.com/ayushsarode",
@@ -9,7 +9,7 @@ export const profile = {
   x: "https://x.com/ayushsarode07",
   xLabel: "x.com/ayushsarode07",
   location: "India",
-  photo: "/image2.png",
+  photo: "/avatar.webp",
   resume:
     "https://drive.google.com/file/d/1AyK18eJLRO40fwnDvxqkALymHXUWY60M/view?usp=sharing",
   summary:
@@ -244,7 +244,7 @@ export function searchEntries(): SearchEntry[] {
     { group: "Pages", title: "Home", hint: "Overview", href: "/" },
     { group: "Pages", title: "Projects", hint: "Selected work", href: "/projects" },
     { group: "Pages", title: "Writing", hint: "Published notes", href: "/blogs" },
-    { group: "Pages", title: "Résumé", hint: "The longer version", href: profile.resume },
+    { group: "Pages", title: "Résumé", hint: "The longer version", href: "/resume" },
     ...experience.map((job) => ({
       group: "Work" as const,
       title: job.company,

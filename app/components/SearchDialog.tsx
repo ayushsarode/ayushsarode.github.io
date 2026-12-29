@@ -7,6 +7,7 @@ import { searchEntries, type SearchEntry } from "@/lib/content";
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
@@ -20,11 +21,16 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   }, [query]);
 
   useEffect(() => {
+    // Remember what opened the dialog so closing it returns focus there.
+    const opener = document.activeElement;
     inputRef.current?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
   }, []);
 
@@ -39,6 +45,18 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      // Keep Tab and Shift+Tab inside the dialog while it is open.
+      const items = dialogRef.current.querySelectorAll<HTMLElement>("input, button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      const current = document.activeElement;
+      const outside = !dialogRef.current.contains(current);
+      if (event.shiftKey ? outside || current === first : outside || current === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -67,6 +85,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="cmdk-backdrop" onMouseDown={onClose}>
       <div
+        ref={dialogRef}
         className="cmdk"
         role="dialog"
         aria-modal="true"

@@ -51,9 +51,9 @@ export default function Home() {
           X
         </a>
         . My{" "}
-        <a className="ilink" href={profile.resume} target="_blank" rel="noopener noreferrer">
+        <Link href="/resume" className="ilink">
           résumé
-        </a>{" "}
+        </Link>{" "}
         has the rest.
       </p>
 
