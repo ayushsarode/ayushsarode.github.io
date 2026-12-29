@@ -86,9 +86,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <a href={profile.x} target="_blank" rel="noopener noreferrer">
                 X
               </a>
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-                Résumé
-              </a>
+              <Link href="/resume">Résumé</Link>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>

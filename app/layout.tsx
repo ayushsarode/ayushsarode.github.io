@@ -15,12 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ayushsarode.github.io"),
   title: {
     default: "Ayush Sarodey",
     template: "%s · Ayush Sarodey",
   },
   description:
-    "Go engineer for infra and distributed system. Identity sync, notification pipelines, and infrastructure on AWS.",
+    "Go engineer for infra and distributed systems. Identity sync, notification pipelines, and infrastructure on AWS.",
   keywords: [
     "Ayush Sarodey",
     "Software Engineer",
@@ -32,8 +33,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Ayush Sarodey" }],
   openGraph: {
     title: "Ayush Sarodey",
-    description: "Go engineer for infra and distributed system.",
+    description: "Go engineer for infra and distributed systems.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

@@ -10,7 +10,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Résumé of Ayush Sarodey, a Go engineer for infra and distributed system.",
+  description: "Résumé of Ayush Sarodey, a Go engineer for infra and distributed systems.",
 };
 
 export default function ResumePage() {
@@ -37,6 +37,10 @@ export default function ResumePage() {
           </a>
           {" · "}
           {profile.location}
+          {" · "}
+          <a className="ilink" href={profile.resume} target="_blank" rel="noopener noreferrer">
+            PDF version
+          </a>
         </p>
       </header>
 
